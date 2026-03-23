@@ -18,7 +18,10 @@ export default function SidePanel({ open, onClose }: Props) {
       />
 
       {/* Panel */}
-      <aside className={`side-panel ${open ? "open" : ""}`}>
+      <aside
+        className={`side-panel ${open ? "open" : ""}`}
+        onMouseLeave={onClose}
+      >
         <div className="h-full flex flex-col items-center justify-center px-10 py-10 text-center">
           {/* Close button — top right */}
           <button

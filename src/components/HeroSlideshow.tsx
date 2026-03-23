@@ -88,27 +88,27 @@ export default function HeroSlideshow({ onMenuOpen }: Props) {
           className="group flex flex-col gap-[5px] cursor-pointer p-3 -m-3"
           aria-label="Open menu"
         >
-          <span className="block w-6 h-[0.5px] bg-white/50 group-hover:bg-white group-hover:w-7 transition-all duration-300" />
-          <span className="block w-4 h-[0.5px] bg-white/50 group-hover:bg-white group-hover:w-7 transition-all duration-300" />
-          <span className="block w-5 h-[0.5px] bg-white/50 group-hover:bg-white group-hover:w-7 transition-all duration-300" />
+          <span className="block w-6 h-[1px] bg-white/90 group-hover:bg-white group-hover:w-7 transition-all duration-300" />
+          <span className="block w-4 h-[1px] bg-white/90 group-hover:bg-white group-hover:w-7 transition-all duration-300" />
+          <span className="block w-5 h-[1px] bg-white/90 group-hover:bg-white group-hover:w-7 transition-all duration-300" />
         </button>
       </div>
 
       {/* Contact icons — top-right, offset diagonally */}
       <div className="absolute top-10 right-8 md:top-12 md:right-12 z-20 flex items-center gap-5">
         <a href="#studio" className="group" aria-label="About">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="text-white/40 group-hover:text-white transition-colors duration-300">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="text-white/85 group-hover:text-white transition-colors duration-300">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
             <circle cx="12" cy="7" r="4" />
           </svg>
         </a>
         <a href="tel:+27615295265" className="group" aria-label="Call">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="text-white/40 group-hover:text-white transition-colors duration-300">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="text-white/85 group-hover:text-white transition-colors duration-300">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
           </svg>
         </a>
         <a href="mailto:hello@lvbdesign.co.za" className="group" aria-label="Email">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="text-white/40 group-hover:text-white transition-colors duration-300">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="text-white/85 group-hover:text-white transition-colors duration-300">
             <rect x="2" y="4" width="20" height="16" rx="2" />
             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
           </svg>

@@ -12,15 +12,31 @@ export default function HeroSlideshow({ onMenuOpen }: Props) {
   const [current, setCurrent] = useState(0);
   const [next, setNext] = useState(1);
   const [transitioning, setTransitioning] = useState(false);
+  const [textVisible, setTextVisible] = useState(true);
+  const [displayedText, setDisplayedText] = useState(0);
 
   const advance = useCallback(() => {
-    setTransitioning(true);
-    const nextIndex = (current + 1) % heroSlides.length;
-    setNext(nextIndex);
+    // Fade text out first
+    setTextVisible(false);
+
+    // Start image crossfade slightly after
     setTimeout(() => {
-      setCurrent(nextIndex);
-      setTransitioning(false);
-    }, 1500);
+      setTransitioning(true);
+      const nextIndex = (current + 1) % heroSlides.length;
+      setNext(nextIndex);
+
+      // Swap text content while it's hidden
+      setTimeout(() => {
+        setDisplayedText(nextIndex);
+        setTextVisible(true);
+      }, 600);
+
+      // Complete image crossfade
+      setTimeout(() => {
+        setCurrent(nextIndex);
+        setTransitioning(false);
+      }, 1500);
+    }, 300);
   }, [current]);
 
   useEffect(() => {
@@ -30,25 +46,23 @@ export default function HeroSlideshow({ onMenuOpen }: Props) {
 
   return (
     <section className="relative h-screen w-full overflow-hidden bg-charcoal">
-      {/* Current slide */}
+      {/* Current slide — NO ken-burns, static photo */}
       <div
         className={`absolute inset-0 transition-opacity duration-[1500ms] ease-in-out ${
           transitioning ? "opacity-0" : "opacity-100"
         }`}
       >
-        <div className="ken-burns h-full w-full">
-          <Image
-            src={heroSlides[current].image}
-            alt={heroSlides[current].title}
-            fill
-            className="object-cover"
-            priority
-            sizes="100vw"
-          />
-        </div>
+        <Image
+          src={heroSlides[current].image}
+          alt={heroSlides[current].title}
+          fill
+          className="object-cover"
+          priority
+          sizes="100vw"
+        />
       </div>
 
-      {/* Next slide (fades in underneath) */}
+      {/* Next slide */}
       <div
         className={`absolute inset-0 transition-opacity duration-[1500ms] ease-in-out ${
           transitioning ? "opacity-100" : "opacity-0"
@@ -66,7 +80,7 @@ export default function HeroSlideshow({ onMenuOpen }: Props) {
       {/* Gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/10 to-black/50" />
 
-      {/* Burger menu — pushed down-right diagonally */}
+      {/* Burger menu — top-left, offset diagonally */}
       <div className="absolute top-10 left-8 md:top-12 md:left-12 z-20">
         <button
           onClick={onMenuOpen}
@@ -80,24 +94,19 @@ export default function HeroSlideshow({ onMenuOpen }: Props) {
         </button>
       </div>
 
-      {/* Contact icons — pushed down-left diagonally */}
+      {/* Contact icons — top-right, offset diagonally */}
       <div className="absolute top-10 right-8 md:top-12 md:right-12 z-20 flex items-center gap-5">
-        {/* Person icon */}
         <a href="#studio" className="group" aria-label="About">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="text-white/40 group-hover:text-white transition-colors duration-300">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
             <circle cx="12" cy="7" r="4" />
           </svg>
         </a>
-
-        {/* Phone icon */}
         <a href="tel:+27615295265" className="group" aria-label="Call">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="text-white/40 group-hover:text-white transition-colors duration-300">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
           </svg>
         </a>
-
-        {/* Email icon */}
         <a href="mailto:hello@lvbdesign.co.za" className="group" aria-label="Email">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="text-white/40 group-hover:text-white transition-colors duration-300">
             <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -106,49 +115,27 @@ export default function HeroSlideshow({ onMenuOpen }: Props) {
         </a>
       </div>
 
-      {/* Center logo — top middle */}
-      <div className="absolute top-6 left-1/2 -translate-x-1/2 z-20">
-        <Image
-          src="/LVBint_website_assets/2.png"
-          alt="LVB Interior Design"
-          width={44}
-          height={55}
-          className="brightness-0 invert drop-shadow-lg opacity-85"
-          priority
-        />
-      </div>
-
-      {/* Large centered hero content — logo + editorial heading */}
+      {/* Floating center content — always present, text smoothly swaps */}
       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-6">
-        {/* Logo above heading */}
-        <Image
-          src="/LVBint_website_assets/2.png"
-          alt="LVB Interior Design"
-          width={100}
-          height={125}
-          className="brightness-0 invert drop-shadow-2xl opacity-85 md:w-[120px] md:h-auto mb-8"
-          priority
-        />
-
-        {/* Small caps subtitle */}
+        {/* Subtitle */}
         <p
-          className={`font-[family-name:var(--font-inter)] text-[9px] md:text-[10px] tracking-[0.45em] uppercase text-white/50 mb-3 transition-opacity duration-[1200ms] ${
-            transitioning ? "opacity-0" : "opacity-100"
+          className={`font-[family-name:var(--font-inter)] text-[9px] md:text-[10px] tracking-[0.45em] uppercase text-white/50 mb-3 transition-opacity duration-500 ease-in-out ${
+            textVisible ? "opacity-100" : "opacity-0"
           }`}
         >
-          {heroSlides[current].subtitle}
+          {heroSlides[displayedText].subtitle}
         </p>
 
-        {/* Big italic editorial heading */}
+        {/* Big italic heading */}
         <h2
-          className={`font-[family-name:var(--font-cormorant)] text-4xl md:text-6xl lg:text-7xl italic font-light text-white tracking-[0.04em] leading-[1.1] transition-opacity duration-[1200ms] ${
-            transitioning ? "opacity-0" : "opacity-100"
+          className={`font-[family-name:var(--font-cormorant)] text-4xl md:text-6xl lg:text-7xl italic font-light text-white tracking-[0.04em] leading-[1.1] transition-opacity duration-500 ease-in-out ${
+            textVisible ? "opacity-100" : "opacity-0"
           }`}
         >
-          {heroSlides[current].heading}
+          {heroSlides[displayedText].heading}
         </h2>
 
-        {/* View Projects button */}
+        {/* View Projects — always visible */}
         <a
           href="#projects"
           className="pointer-events-auto mt-8 font-[family-name:var(--font-inter)] text-[8px] md:text-[9px] tracking-[0.35em] uppercase text-white/50 border border-white/20 px-8 py-2.5 hover:bg-white/10 hover:text-white/80 hover:border-white/40 transition-all duration-300"
@@ -164,12 +151,13 @@ export default function HeroSlideshow({ onMenuOpen }: Props) {
             key={index}
             onClick={() => {
               if (index !== current) {
-                setTransitioning(true);
-                setNext(index);
+                setTextVisible(false);
                 setTimeout(() => {
-                  setCurrent(index);
-                  setTransitioning(false);
-                }, 1500);
+                  setTransitioning(true);
+                  setNext(index);
+                  setTimeout(() => { setDisplayedText(index); setTextVisible(true); }, 600);
+                  setTimeout(() => { setCurrent(index); setTransitioning(false); }, 1500);
+                }, 300);
               }
             }}
             className={`h-[1px] transition-all duration-700 ${

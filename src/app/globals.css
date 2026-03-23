@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: #2c2c2c;
+  --color-muted: #8a8578;
+  --color-stone: #d9d3c7;
+  --color-stone-light: #eae6df;
+  --color-stone-bg: #f2efe9;
+  --color-gold: #b8a88a;
+  --color-warm: #c4a882;
+  --color-charcoal: #3a3a3a;
+  --color-border: #e0dbd3;
+  --font-heading: var(--font-cormorant);
+  --font-body: var(--font-inter);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+html { scroll-behavior: smooth; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-stone); }
+
+/* Hero crossfade */
+@keyframes kenburns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.04); }
+}
+.ken-burns { animation: kenburns 6s ease-out forwards; }
+
+/* Fade in on scroll */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { opacity: 0; animation: fadeInUp 0.6s ease-out forwards; }
+
+/* Gold accent */
+.gold-line { width: 40px; height: 1px; background: var(--color-gold); }
+
+/* Image hover zoom */
+.img-zoom { overflow: hidden; }
+.img-zoom img { transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.img-zoom:hover img { transform: scale(1.04); }
+
+/* Side panel */
+.side-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 380px;
+  max-width: 85vw;
+  height: 100vh;
+  background: #fff;
+  z-index: 100;
+  transform: translateX(-100%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 20px 0 60px rgba(0,0,0,0);
+}
+.side-panel.open {
+  transform: translateX(0);
+  box-shadow: 20px 0 60px rgba(0,0,0,0.08);
+}
+.side-panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.15);
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.side-panel-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
